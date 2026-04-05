@@ -1,6 +1,6 @@
 # Intro
 
-This repository is the official implementation of CsdCLIP. [paper](to be uploaded)|[homepage](to be uploaded)
+This repository is the official implementation of CsdCLIP.
 
 Despite the remarkable success of CLIP models in text-to-image retrieval, their performance remains suboptimal when confronted with complex queries encompassing multiple subjects, attributes, or relations. We introduce CsdCLIP, a novel training-free framework that significantly improves  zero-shot retrieval performance. 
 
@@ -17,8 +17,6 @@ To address this evaluative gap, we construct TIGR-100k, a novel benchmark datase
 
 
 # Tigr-100k
-
-![TIGR-100k](./images/fig_TIGR-100k.svg)
 
 The directory structure organization of the Tigr-100k dataset is as follows:
 
@@ -62,7 +60,7 @@ export PROJECT_ROOT="$(pwd)"
 
 1. Tigr-100k dataset:
 
-Tigr-100k dataset is available at [Tigr-100k](to be uploaded), which **is ready to use upon download**. Please put the Tigr-100k dataset into `./data` directory.
+Tigr-100k dataset is available at [Tigr100k](https://dx.doi.org/10.21227/e9jj-ew43), which **is ready to use upon download**. Please put the Tigr-100k dataset into `./data` directory.
 
 2. public retrieval datasets:
 
@@ -88,12 +86,13 @@ ${DATAPTH}
 
 
 ## Finetune Qwen3-1.5B
-# Be sure to download the model locally and replace the path in the bash script with the correct one before fine-tuning
+
+Be sure to download the model locally and replace the path in the bash script with the correct one before fine-tuning
 ```bash
 # Lora fine-tune Qwen3-1.5B 
-./LLM_finetune/lora.sh
+sh ./LLM_finetune/lora.sh
 # Generate rewrite text using the fine-tuned model
-./LLM_finetune/reason.sh
+sh ./LLM_finetune/reason.sh
 ```
 
 
@@ -152,7 +151,6 @@ CsdCLIP features a plug-and-play architecture. To integrate a new CLIP-like mode
 
 
 ## Experiments on public retrieval dataset
-**Length distribution of the selected data**
 
 ```bash
 # CsdCLIP with CLIP-RN50, Top-10 retrieval
